@@ -280,4 +280,11 @@ ul{list-style:none}
 }
 @media (max-width:380px){
   .logo__suffix{display:none}
+  .header__inner{gap:8px}
+  .header__actions{gap:8px}
+  .header__actions .btn{padding:8px 10px;font-size:12.5px}
+  .logo{font-size:16px;gap:6px}
+  .logo__icon{width:24px;height:24px}
+  .price-row{padding:16px 14px;gap:10px}
+  .price-row__sum{font-size:17px}
 }
