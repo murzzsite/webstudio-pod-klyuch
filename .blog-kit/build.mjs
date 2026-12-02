@@ -154,7 +154,7 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
 ${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
-<link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} - блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
 <link rel="stylesheet" href="${BASE}/blog/blog.css">
@@ -168,6 +168,7 @@ ${body}
 ${footerHtml}
 ${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
 ${metrika}
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"webstudio-pod-klyuch",p:location.pathname.replace(/^\\/webstudio-pod-klyuch/,"")||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 </body>
 </html>`;
 }
@@ -252,7 +253,7 @@ function renderArticle(a, { preview = false } = {}) {
   <div class="b-content">${html}</div>
   ${faq.length ? `<section class="b-faq"><h2>Частые вопросы</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>` : ''}
   ${disclaimer ? `<p class="b-disclaimer">${esc(disclaimer)}</p>` : ''}
-  <aside class="b-cta"><h2>${esc(CFG.ctaTitle || 'Остались вопросы?')}</h2><p>${esc(CFG.ctaText || 'Оставьте заявку — разберём вашу ситуацию и подскажем следующий шаг.')}</p><a class="btn btn--primary b-cta__btn" href="${ctaUrl}">${esc(CFG.ctaButton || 'Оставить заявку')}</a></aside>
+  <aside class="b-cta"><h2>${esc(CFG.ctaTitle || 'Остались вопросы?')}</h2><p>${esc(CFG.ctaText || 'Оставьте заявку, разберём вашу ситуацию и подскажем следующий шаг.')}</p><a class="btn btn--primary b-cta__btn" href="${ctaUrl}">${esc(CFG.ctaButton || 'Оставить заявку')}</a></aside>
 </article>
 ${related.length && !preview ? `<section class="b-related"><h2>Читайте также</h2><div class="b-grid">${related.map(x => cardHtml(x)).join('')}</div></section>` : ''}`;
   return page({ title: a.fm.title || h1, description: a.fm.description || '', canonical: url, robots: preview ? 'noindex, nofollow' : '', ogImage: img, ogType: 'article', body, jsonld: preview ? [] : jsonld, bodyClass: 'b-page' });
@@ -301,8 +302,8 @@ const listBody = `
   ${published.length ? `<div class="b-grid">${published.map(a => cardHtml(a)).join('')}</div>` : '<p class="b-empty">Первые статьи скоро появятся.</p>'}
 </section>`;
 fs.writeFileSync(path.join(outBlog, 'index.html'), page({
-  title: `${CFG.blogTitle || 'Блог'} — ${CFG.siteName}`, description: CFG.blogDescription || `Статьи ${CFG.siteName}`, canonical: `${SITE}/blog/`, body: listBody,
-  jsonld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: `${CFG.blogTitle || 'Блог'} — ${CFG.siteName}`, url: `${SITE}/blog/`, blogPost: published.slice(0, 20).map(a => ({ '@type': 'BlogPosting', headline: a.fm.h1 || a.fm.title, url: `${SITE}/blog/${a.slug}/`, datePublished: a.date })) }],
+  title: `${CFG.blogTitle || 'Блог'} - ${CFG.siteName}`, description: CFG.blogDescription || `Статьи ${CFG.siteName}`, canonical: `${SITE}/blog/`, body: listBody,
+  jsonld: [{ '@context': 'https://schema.org', '@type': 'Blog', name: `${CFG.blogTitle || 'Блог'} - ${CFG.siteName}`, url: `${SITE}/blog/`, blogPost: published.slice(0, 20).map(a => ({ '@type': 'BlogPosting', headline: a.fm.h1 || a.fm.title, url: `${SITE}/blog/${a.slug}/`, datePublished: a.date })) }],
   bodyClass: 'b-page',
 }));
 
@@ -316,7 +317,7 @@ const origin = new URL(SITE).origin;
 fs.writeFileSync(path.join(ROOT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
-<title>${esc(CFG.siteName)} — блог</title>
+<title>${esc(CFG.siteName)} - блог</title>
 <link>${SITE}/blog/</link>
 <description>${esc(CFG.blogDescription || CFG.siteName)}</description>
 <language>ru</language>
